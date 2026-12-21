@@ -1,3 +1,5 @@
 name = "kotoba-notes"
-pages_build_output_dir = "./site/dist"
 compatibility_date = "2025-06-01"
+
+[assets]
+directory = "./site/dist"
