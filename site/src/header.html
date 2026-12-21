@@ -1,0 +1,41 @@
+ <header class="bar">
+  <div class="bar-inner">
+   <!-- logo -->
+   <button class="open-search" aria-label="檢索" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button>
+   <div class="lookup" role="search">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+    <input aria-label="文法・例文を檢索" placeholder="文法・例文を檢索…" autocomplete="off" maxlength="100" aria-keyshortcuts="Control+k Meta+k" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="kt-found">
+    <kbd>Ctrl K</kbd>
+    <button class="reset " type="button" aria-label="檢索語を消去" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="hist flyout" hidden><div class="head">檢索履歷<button id="kt-clear-history" class="" type="button">消去</button></div><div class="recent"></div></div>
+    <div class="hits flyout" hidden>
+     <div class="hits-head" role="group" aria-label="級別">
+      <button class="" type="button" data-filter="all" aria-pressed="true">全篇</button>
+      <button class="" type="button" data-filter="N5" aria-pressed="false">N5</button>
+      <button class="" type="button" data-filter="N4" aria-pressed="false">N4</button>
+      <span role="status"></span>
+     </div>
+     <div class="hitlist" id="kt-found" role="listbox" aria-label="檢索結果"></div>
+    </div>
+   </div>
+   <button class="close-search" aria-label="檢索を閉ぢる">×</button>
+   <!-- reader -->
+   <div class="actions" role="group" aria-label="表示の切替">
+    <button type="button" class="tool " data-action="left" aria-controls="kt-book" aria-label="總目次"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="2"/><path d="M3 4h6v16H3z"/><path d="M9 4v16"/></svg></button>
+    <button type="button" class="tool " data-action="focus" aria-label="專心讀書"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H4a1 1 0 0 0-1 1v4m13-5h4a1 1 0 0 1 1 1v4M3 16v4a1 1 0 0 0 1 1h4m8 0h4a1 1 0 0 0 1-1v-4M8 10h8m-8 4h8"/></svg></button>
+    <button type="button" class="tool " data-action="right" aria-controls="kt-topics" aria-label="本篇目次"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="2"/><path d="M15 4h6v16h-6z"/><path d="M15 4v16"/></svg></button>
+   </div>
+   <div class="typebox">
+    <button type="button" class="tool " aria-label="讀書設定" aria-expanded="false" aria-controls="kt-prefs">Aa</button>
+   </div>
+   <!-- /reader -->
+   <div class="mode">
+    <button class="theme " type="button" aria-label="配色を切り替へる" aria-expanded="false" aria-controls="kt-modes"></button>
+    <div class="flyout" id="kt-modes" role="group" aria-label="配色" hidden>
+     <button class="" type="button" data-val="light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>晝間</button>
+     <button class="" type="button" data-val="dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6" aria-hidden="true"><path d="M20.8 14.2a9.1 9.1 0 0 1-11-11 9 9 0 1 0 11 11Z"/></svg>夜間</button>
+     <button class="" type="button" data-val="system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></svg>端末に從ふ</button>
+    </div>
+   </div>
+  </div>
+ </header>
