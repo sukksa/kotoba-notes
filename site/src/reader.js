@@ -96,7 +96,7 @@
         'compact',
         count * unit * 3.08 + 16 * (count - 1) > width,
       )
-      source.classList.toggle('roomy', months && width >= unit * 19 + 36)
+      source.classList.toggle('roomy', months && width >= unit * 17 + 36)
       if (block.firstChild !== source) block.replaceChildren(source)
     }
     const overflow = tables.filter(

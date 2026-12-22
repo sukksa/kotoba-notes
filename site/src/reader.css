@@ -451,10 +451,10 @@ article table.roomy tr > :nth-child(3)::before {
   width: 4.1em;
 }
 article table.roomy tr > :nth-child(1) {
-  width: 4em;
+  width: 3.5em;
 }
 article table.roomy tr > :nth-child(3) {
-  width: 5.3em;
+  width: 4.8em;
 }
 article.narrow p,
 article.narrow li {
@@ -580,20 +580,23 @@ article {
     color: var(--ink);
     background: var(--sheet);
     --pad: 5.3vw;
+    --control-size: 44px;
+    --control-edge: calc(4px + env(safe-area-inset-right));
+    --reading-right: max(
+      var(--pad),
+      calc(var(--control-edge) + var(--control-size) + 4px)
+    );
   }
   .bar,
   .book,
   .topics:not(.shown) {
     display: none;
   }
-  .reader {
-    padding-bottom: calc(54px + max(19px, env(safe-area-inset-bottom)));
-  }
   .mobile-brand {
     display: flex;
     justify-content: center;
     height: 64px;
-    margin-inline: calc(-1 * var(--pad));
+    margin-inline: calc(-1 * var(--pad)) calc(-1 * var(--reading-right));
     border-bottom: 3px double var(--rule);
   }
   .mobile-brand .logotype {
@@ -604,14 +607,10 @@ article {
   }
   .scroll {
     height: 100%;
-    mask-image: linear-gradient(
-      to bottom,
-      black calc(100% - 14px),
-      transparent
-    );
+    padding-right: var(--reading-right);
   }
   article {
-    padding: 21px 0 42px;
+    padding: 21px 0 max(24px, env(safe-area-inset-bottom));
   }
   article h1 {
     font-size: clamp(23px, 1.42em, 32px);
@@ -641,15 +640,16 @@ article {
   .floating {
     position: fixed;
     display: flex;
-    gap: 11px;
-    right: 16px;
-    bottom: calc(5px + max(19px, env(safe-area-inset-bottom)));
+    flex-direction: column;
+    gap: 6px;
+    right: var(--control-edge);
+    bottom: calc(16px + env(safe-area-inset-bottom));
   }
   .floating button {
     display: grid;
     place-items: center;
-    width: 44px;
-    height: 44px;
+    width: var(--control-size);
+    height: var(--control-size);
     border-radius: 50%;
     background: var(--sheet);
     border: 1px solid var(--rule);

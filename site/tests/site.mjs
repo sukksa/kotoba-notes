@@ -119,6 +119,27 @@ try {
   await page.waitForURL('**/01.html')
   await page.evaluate(() => document.fonts.ready)
   await shot('desktop')
+  await size(323, 574)
+  await click('[data-panel=topics]')
+  await click('.topics a:text-is("名词句")')
+  await shot('phone-controls')
+  assert(
+    await page.evaluate(() => {
+      const scroll = document.querySelector('.scroll')
+      const [toc, prefs] = [
+        ...document.querySelectorAll('.floating button'),
+      ].map((el) => el.getBoundingClientRect())
+      return (
+        getComputedStyle(scroll).maskImage === 'none' &&
+        scroll.getBoundingClientRect().bottom === innerHeight &&
+        toc.left === prefs.left &&
+        toc.bottom < prefs.top &&
+        document.querySelector('article').getBoundingClientRect().right <=
+          toc.left
+      )
+    }),
+  )
+  await page.locator('.scroll').evaluate((el) => (el.scrollTop = 0))
   await size(390)
   await shot('phone')
   await click('[data-panel=topics]')
