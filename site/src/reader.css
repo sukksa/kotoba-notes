@@ -582,10 +582,8 @@ article {
     --pad: 5.3vw;
     --control-size: 44px;
     --control-edge: calc(4px + env(safe-area-inset-right));
-    --reading-right: max(
-      var(--pad),
-      calc(var(--control-edge) + var(--control-size) + 4px)
-    );
+    --control-bottom: calc(16px + env(safe-area-inset-bottom));
+    --control-gap: 6px;
   }
   .bar,
   .book,
@@ -596,7 +594,7 @@ article {
     display: flex;
     justify-content: center;
     height: 64px;
-    margin-inline: calc(-1 * var(--pad)) calc(-1 * var(--reading-right));
+    margin-inline: calc(-1 * var(--pad));
     border-bottom: 3px double var(--rule);
   }
   .mobile-brand .logotype {
@@ -607,10 +605,11 @@ article {
   }
   .scroll {
     height: 100%;
-    padding-right: var(--reading-right);
   }
   article {
-    padding: 21px 0 max(24px, env(safe-area-inset-bottom));
+    /* Let the final line scroll above the floating buttons. */
+    padding: 21px 0
+      calc(2 * var(--control-size) + var(--control-gap) + var(--control-bottom));
   }
   article h1 {
     font-size: clamp(23px, 1.42em, 32px);
@@ -641,9 +640,9 @@ article {
     position: fixed;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: var(--control-gap);
     right: var(--control-edge);
-    bottom: calc(16px + env(safe-area-inset-bottom));
+    bottom: var(--control-bottom);
   }
   .floating button {
     display: grid;

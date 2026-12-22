@@ -126,6 +126,7 @@ try {
   assert(
     await page.evaluate(() => {
       const scroll = document.querySelector('.scroll')
+      const article = document.querySelector('article').getBoundingClientRect()
       const [toc, prefs] = [
         ...document.querySelectorAll('.floating button'),
       ].map((el) => el.getBoundingClientRect())
@@ -134,8 +135,8 @@ try {
         scroll.getBoundingClientRect().bottom === innerHeight &&
         toc.left === prefs.left &&
         toc.bottom < prefs.top &&
-        document.querySelector('article').getBoundingClientRect().right <=
-          toc.left
+        Math.abs(article.width - innerWidth * 0.894) < 1 &&
+        article.right > toc.left
       )
     }),
   )
