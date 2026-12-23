@@ -252,8 +252,24 @@ try {
         .evaluate((el) => /<br>|<ruby>|<rt>/.test(el.textContent)),
       false,
     )
-    if (idx === 1)
-      assert.equal(await page.locator('ruby rt').first().textContent(), 'ふせ')
+    if (idx === 1) {
+      assert.equal(
+        await page.locator('ruby:text-is("防") rt').first().textContent(),
+        'ふせ',
+      )
+      const [row] = index[idx].rows.find(
+        ([, type, text]) => type === 2 && text.includes('防ぐ'),
+      )
+      await page.evaluate((id) => {
+        location.hash = id + ':防ぐ'
+      }, row)
+      await page.waitForSelector('td mark')
+      assert.equal(
+        (await page.locator('td mark').allTextContents()).join(''),
+        '防ぐ',
+      )
+      assert.equal(await page.locator('rt mark').count(), 0)
+    }
     if (idx === 11) assert((await page.locator('td .translation').count()) > 0)
     assert.equal(await page.locator('h1').textContent(), source.title)
     assert.equal(

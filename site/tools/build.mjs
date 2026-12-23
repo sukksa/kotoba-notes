@@ -41,7 +41,7 @@ function renderBody(body, n) {
       .map((c) => c.content)
       .join('')
       .replaceAll('<br>', '　')
-      .replace(/<\/?(?:ruby|rt)>/g, '')
+      .replace(/<rt>[^<]*<\/rt>|<\/?ruby>/g, '')
   if (tokens[0]?.tag === 'h1') tokens.splice(0, 3)
   const index = (token, type, text) => {
     const id = 'b' + (token.map[0] + 1)
@@ -89,6 +89,11 @@ function renderBody(body, n) {
   let html = md.renderer.render(tokens, md.options, {})
   // Preserve only the literal, attribute-free annotations used in the notes.
   html = html.replace(/&lt;(br|\/?ruby|\/?rt)&gt;/g, '<$1>')
+  // Let short annotated words wrap as a unit, including their okurigana.
+  html = html.replace(
+    /<ruby>[^<]+<rt>[^<]+<\/rt><\/ruby>[ぁ-ゖ]+、?/g,
+    '<span class="phrase">$&</span>',
+  )
   html = html.replace(
     /<td>([^<>]+)<br>([^<>]+)<\/td>/g,
     '<td><span class="example" lang="ja">$1</span><span class="translation">$2</span></td>',

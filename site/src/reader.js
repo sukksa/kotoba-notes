@@ -235,32 +235,34 @@
     try {
       term = decodeURIComponent(raw || '').toLowerCase()
     } catch {}
-    let target =
-      nodes.find((n) => n.textContent.toLowerCase().includes(term)) || nodes[0]
-    if (term) {
+    let target = nodes[0]
+    for (const candidate of nodes) {
+      if (!term) break
       const marked = []
-      const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT)
+      const walker = document.createTreeWalker(candidate, NodeFilter.SHOW_TEXT)
       const ranges = []
       let text = '',
         node
       while ((node = walker.nextNode())) {
+        if (node.parentElement.closest('rt')) continue
         ranges.push([node, text.length])
         text += node.data
       }
       const offset = text.toLowerCase().indexOf(term)
-      if (offset >= 0)
-        for (const [textNode, start] of ranges) {
-          const from = Math.max(0, offset - start),
-            to = Math.min(textNode.length, offset + term.length - start)
-          if (to <= from) continue
-          const range = new Range()
-          range.setStart(textNode, from)
-          range.setEnd(textNode, to)
-          const mark = document.createElement('mark')
-          range.surroundContents(mark)
-          marked.push(mark)
-        }
-      target = marked[0] || target
+      if (offset < 0) continue
+      for (const [textNode, start] of ranges) {
+        const from = Math.max(0, offset - start),
+          to = Math.min(textNode.length, offset + term.length - start)
+        if (to <= from) continue
+        const range = new Range()
+        range.setStart(textNode, from)
+        range.setEnd(textNode, to)
+        const mark = document.createElement('mark')
+        range.surroundContents(mark)
+        marked.push(mark)
+      }
+      target = marked[0] || candidate
+      break
     }
     if (scroll) jump(target)
     return true
